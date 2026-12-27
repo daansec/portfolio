@@ -1,0 +1,24 @@
+---
+import { profiles } from '@/config/site';
+import PageLayout from '@/layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Contact"
+  intro="Para falar sobre trabalho, projetos ou segurança, use um destes canais."
+>
+  <ul class="border-border border-t">
+    {profiles.map((profile) => (
+      <li class="border-border group relative grid gap-x-8 gap-y-1 border-b py-5 sm:grid-cols-[10rem_1fr]">
+        <span>{profile.name}</span>
+        <a
+          href={profile.href}
+          rel="me noopener"
+          class="text-accent group-hover:text-accent-hover font-mono transition-colors duration-150 underline underline-offset-4 after:absolute after:inset-0"
+        >
+          {profile.handle}
+        </a>
+      </li>
+    ))}
+  </ul>
+</PageLayout>

@@ -1,0 +1,14 @@
+---
+import { Content, getHeadings } from '@/styleguide/article.md';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="Modelo de artigo"
+  summary="Como writeups, labs e projetos vão aparecer para quem lê."
+  date={new Date('2026-12-26')}
+  section="styleguide"
+  headings={getHeadings()}
+>
+  <Content />
+</ArticleLayout>

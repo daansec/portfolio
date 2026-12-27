@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danielcastrosec.com.br/sitemap-index.xml

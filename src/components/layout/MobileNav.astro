@@ -1,0 +1,53 @@
+---
+import { getNavigation } from '@/lib/content';
+import { isActive } from '@/lib/path';
+
+const buttonClass =
+  'rounded-control border-border-strong inline-flex min-h-11 items-center border px-4 font-mono text-sm';
+
+const navigation = await getNavigation();
+---
+
+<div class="md:hidden">
+  <button type="button" popovertarget="menu-mobile" class={buttonClass}>
+    menu
+  </button>
+  <div
+    id="menu-mobile"
+    popover
+    class="bg-surface border-border text-text backdrop:bg-bg/80 fixed inset-x-0 top-0 w-full border-b px-5 pt-3 pb-6"
+  >
+    <div class="flex items-center justify-between">
+      <p class="text-muted font-mono text-sm">navegar</p>
+      <button
+        type="button"
+        popovertarget="menu-mobile"
+        popovertargetaction="hide"
+        class={buttonClass}
+      >
+        fechar
+      </button>
+    </div>
+    <nav aria-label="Principal" class="mt-3">
+      <ul>
+        {navigation.map((item) => {
+          const active = isActive(Astro.url.pathname, item.href);
+          return (
+            <li class="border-border border-b last:border-b-0">
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-13 items-center font-mono',
+                  active && 'text-accent underline underline-offset-4',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+---
+import EntryList from '@/components/content/EntryList.astro';
+import ProjectGrid from '@/components/content/ProjectGrid.astro';
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getActiveSections, getEntries } from '@/lib/content';
+
+const projects = await getEntries('projects');
+const featured = projects.filter(({ data }) => data.featured).slice(0, 2);
+const recent = (await getEntries('writeups')).slice(0, 3);
+const sections = await getActiveSections();
+const primary =
+  projects.length > 0
+    ? { href: '/projects/', label: 'Ver projetos' }
+    : { href: '/about/', label: 'Sobre mim' };
+---
+
+<BaseLayout>
+  <div class="max-w-content mx-auto px-5 sm:px-8">
+    <section class="py-20 sm:py-28">
+      <h1 class="text-display">{site.name}</h1>
+      <p class="text-h3 mt-5 font-medium">{site.role}</p>
+      <p class="text-muted text-prose mt-3 max-w-[52ch]">
+        Estudo como os sistemas funcionam, como falham e como{' '}
+        <span class="whitespace-nowrap">protegê-los</span>. Aqui eu documento o que
+        aprendo na prática.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href={primary.href}>{primary.label}</Button>
+        <Button href="/contact/" variant="secondary">
+          Entrar em contato
+        </Button>
+      </div>
+    </section>
+    {featured.length > 0 && (
+      <section aria-labelledby="destaques" class="pb-20">
+        <h2 id="destaques" class="text-h2 mb-6">
+          Projetos em destaque
+        </h2>
+        <ProjectGrid projects={featured} />
+      </section>
+    )}
+    {recent.length > 0 && (
+      <section aria-labelledby="recentes" class="pb-20">
+        <h2 id="recentes" class="text-h2 mb-6">
+          Writeups recentes
+        </h2>
+        <EntryList entries={recent} />
+      </section>
+    )}
+    {sections.length > 0 && (
+      <section aria-labelledby="secoes" class="pb-20">
+        <h2 id="secoes" class="text-h2">
+          O que tem aqui
+        </h2>
+        <ul class="border-border mt-6 border-t">
+          {sections.map((section) => (
+            <li class="border-border group relative grid gap-x-8 gap-y-1 border-b py-5 sm:grid-cols-[10rem_1fr]">
+              <a
+                href={`/${section.name}/`}
+                class="text-accent group-hover:text-accent-hover font-mono underline-offset-4 transition-colors duration-150 group-hover:underline after:absolute after:inset-0"
+              >
+                {section.name}/
+              </a>
+              <p class="text-muted">{section.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,151 @@
+@layer components {
+  .prose {
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+    overflow-wrap: break-word;
+
+    > * + * {
+      margin-top: 1.25em;
+    }
+
+    h2 {
+      margin-top: 2.5em;
+      font-size: var(--text-h2);
+      line-height: var(--text-h2--line-height);
+      scroll-margin-top: 2rem;
+    }
+
+    h3 {
+      margin-top: 2em;
+      font-size: var(--text-h3);
+      line-height: var(--text-h3--line-height);
+      scroll-margin-top: 2rem;
+    }
+
+    :is(h2, h3) + * {
+      margin-top: 0.75em;
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+
+      &:hover {
+        color: var(--color-accent-hover);
+      }
+    }
+
+    :is(ul, ol) {
+      padding-left: 1.5em;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li + li {
+      margin-top: 0.4em;
+    }
+
+    li::marker {
+      color: var(--color-muted);
+    }
+
+    blockquote {
+      border-left: 2px solid var(--color-border-strong);
+      padding-left: 1.25em;
+      color: var(--color-muted);
+    }
+
+    :not(pre) > code {
+      border-radius: var(--radius-control);
+      background-color: var(--color-surface-raised);
+      padding: 0.15em 0.4em;
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+    }
+
+    pre {
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      background-color: var(--color-surface);
+      padding: 1rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      font-variant-ligatures: none;
+    }
+
+    table {
+      display: block;
+      overflow-x: auto;
+      font-size: 0.9375rem;
+    }
+
+    :is(th, td) {
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.6em 1.5em 0.6em 0;
+      text-align: left;
+      vertical-align: top;
+    }
+  }
+
+  .code-block {
+    position: relative;
+
+    pre {
+      padding-top: 3rem;
+    }
+  }
+
+  .code-copy {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.5rem;
+    min-height: 2.5rem;
+    padding-inline: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  .callout {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .callout-title {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+
+  .callout-note .callout-title {
+    color: var(--color-accent);
+  }
+
+  .callout-warning .callout-title {
+    color: var(--color-warning);
+  }
+
+  .callout-danger .callout-title {
+    color: var(--color-danger);
+  }
+
+  .toc-link[aria-current] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}

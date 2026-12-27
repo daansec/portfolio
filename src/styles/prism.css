@@ -1,0 +1,23 @@
+/* Realce de código só com as cores do sistema. */
+@layer components {
+  .token:is(.comment, .prolog, .cdata) {
+    color: var(--color-muted);
+  }
+
+  .token:is(.string, .attr-value, .inserted) {
+    color: var(--color-accent);
+  }
+
+  .token:is(.keyword, .number, .boolean, .atrule, .important) {
+    color: var(--color-warning);
+  }
+
+  .token:is(.function, .tag, .selector, .class-name) {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .token.deleted {
+    color: var(--color-danger);
+  }
+}

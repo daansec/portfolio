@@ -1,0 +1,101 @@
+---
+import EntryRow from '@/components/content/EntryRow.astro';
+import ProjectCard from '@/components/content/ProjectCard.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Callout from '@/components/ui/Callout.astro';
+import Tag from '@/components/ui/Tag.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+
+const date = new Date('2026-12-26');
+---
+
+<PageLayout
+  title="Componentes"
+  intro="Página interna para revisar o visual. Os textos são exemplos e ela não vai ao ar."
+>
+  <div class="space-y-16">
+    <section aria-labelledby="botoes">
+      <h2 id="botoes" class="text-h2 mb-5">
+        Botões e etiquetas
+      </h2>
+      <div class="flex flex-wrap gap-3">
+        <Button href="#botoes">Principal</Button>
+        <Button href="#botoes" variant="secondary">
+          Secundário
+        </Button>
+        <Button href="#botoes" variant="ghost">
+          Discreto
+        </Button>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center gap-4">
+        <Badge>fácil</Badge>
+        <Badge tone="accent">ativo</Badge>
+        <Badge tone="warning">médio</Badge>
+        <Badge tone="danger">difícil</Badge>
+        <Tag label="linux" href="#botoes" />
+      </div>
+    </section>
+
+    <section aria-labelledby="cards">
+      <h2 id="cards" class="text-h2 mb-5">
+        Projetos em destaque
+      </h2>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <ProjectCard
+          title="Título do projeto"
+          href="/styleguide/article/"
+          summary="Uma frase dizendo qual problema o projeto resolve e para quem."
+          status="ativo"
+          stack={['Python', 'Docker']}
+        />
+        <ProjectCard
+          title="Outro projeto"
+          href="/styleguide/article/"
+          summary="O card inteiro é clicável, mas existe um único link para o teclado."
+          status="concluído"
+          stack={['TypeScript', 'Astro']}
+        />
+      </div>
+    </section>
+
+    <section aria-labelledby="lista">
+      <h2 id="lista" class="text-h2 mb-5">
+        Lista de conteúdos
+      </h2>
+      <ul class="border-border border-t">
+        <EntryRow
+          title="Título do writeup"
+          href="/styleguide/article/"
+          summary="Resumo curto com o que foi analisado e o que se aprendeu."
+          date={date}
+          tags={['web', 'linux']}
+        />
+        <EntryRow
+          title="Título do lab"
+          href="/styleguide/article/"
+          summary="Resumo curto com o ambiente montado e o objetivo do teste."
+          date={date}
+          tags={['redes']}
+        />
+      </ul>
+    </section>
+
+    <section aria-labelledby="avisos">
+      <h2 id="avisos" class="text-h2 mb-5">
+        Avisos
+      </h2>
+      <div class="max-w-article space-y-4">
+        <Callout>
+          <p>Informação extra que ajuda a entender o texto.</p>
+        </Callout>
+        <Callout type="warning">
+          <p>Algo que exige cuidado antes de continuar.</p>
+        </Callout>
+        <Callout type="danger">
+          <p>Ação que pode causar perda ou dano.</p>
+        </Callout>
+      </div>
+    </section>
+  </div>
+</PageLayout>

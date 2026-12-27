@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { getEntries } from '@/lib/content';
+import { readingMinutes } from '@/lib/entries';
+import { difficultyLabels, labCategoryLabels } from '@/lib/labels';
+
+export async function getStaticPaths() {
+  const entries = await getEntries('labs');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+const facts = [
+  { label: 'área', value: labCategoryLabels[data.category] },
+  { label: 'dificuldade', value: difficultyLabels[data.difficulty] },
+  { label: 'ambiente', value: data.environment.join(', ') },
+  { label: 'objetivos', value: data.objectives },
+];
+---
+
+<ArticleLayout
+  title={data.title}
+  summary={data.summary}
+  date={data.publishedAt}
+  updatedAt={data.updatedAt}
+  section="labs"
+  minutes={readingMinutes(entry.body)}
+  headings={headings}
+  tags={data.tags}
+  facts={facts}
+>
+  <Content />
+</ArticleLayout>

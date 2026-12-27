@@ -1,0 +1,19 @@
+---
+import EntryList from '@/components/content/EntryList.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getAllEntries } from '@/lib/content';
+import { groupByTag } from '@/lib/entries';
+
+export async function getStaticPaths() {
+  const groups = groupByTag(await getAllEntries());
+  return groups.map(([tag, entries]) => ({ params: { tag }, props: { entries } }));
+}
+
+const { tag } = Astro.params;
+const { entries } = Astro.props;
+---
+
+<PageLayout title={`#${tag}`} intro={`Projetos, labs e writeups sobre ${tag}.`}>
+  <h2 class="sr-only">Lista</h2>
+  <EntryList entries={entries} />
+</PageLayout>

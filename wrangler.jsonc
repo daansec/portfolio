@@ -1,0 +1,10 @@
+{
+  // Site só de arquivos estáticos, sem código de servidor.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "danielcastrosec",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

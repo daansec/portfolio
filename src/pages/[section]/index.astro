@@ -1,0 +1,68 @@
+---
+/*
+ * Índices de projects, labs, writeups e tags.
+ * Uma seção sem conteúdo publicado não gera página nem aparece no menu.
+ */
+import EntryList from '@/components/content/EntryList.astro';
+import ProjectGrid from '@/components/content/ProjectGrid.astro';
+import TagList from '@/components/content/TagList.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getEntries, getTagGroups } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const [projects, labs, writeups, tags] = await Promise.all([
+    getEntries('projects'),
+    getEntries('labs'),
+    getEntries('writeups'),
+    getTagGroups(),
+  ]);
+
+  return [
+    {
+      params: { section: 'projects' },
+      props: {
+        title: 'Projects',
+        intro: 'O que eu construí, com o problema, as decisões e o resultado.',
+        projects,
+      },
+    },
+    {
+      params: { section: 'labs' },
+      props: {
+        title: 'Labs',
+        intro: 'Ambientes que montei para praticar, com objetivo, passos e aprendizado.',
+        entries: labs,
+      },
+    },
+    {
+      params: { section: 'writeups' },
+      props: {
+        title: 'Writeups',
+        intro: 'Análises passo a passo, da investigação até a mitigação.',
+        entries: writeups,
+      },
+    },
+    {
+      params: { section: 'tags' },
+      props: {
+        title: 'Tags',
+        intro: 'Todos os assuntos, com o que existe sobre cada um.',
+        tags,
+      },
+    },
+  ].filter(({ props }) =>
+    [props.projects, props.entries, props.tags].some(
+      (items) => items && items.length > 0,
+    ),
+  );
+}
+
+const { title, intro, projects, entries, tags } = Astro.props;
+---
+
+<PageLayout title={title} intro={intro}>
+  <h2 class="sr-only">Lista</h2>
+  {projects && <ProjectGrid projects={projects} />}
+  {entries && <EntryList entries={entries} />}
+  {tags && <TagList groups={tags} />}
+</PageLayout>

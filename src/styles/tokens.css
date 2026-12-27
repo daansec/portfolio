@@ -1,0 +1,37 @@
+@theme {
+  /* Remove a paleta padrão do Tailwind: só existem as cores do sistema. */
+  --color-*: initial;
+
+  --color-bg: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-raised: #21262d;
+  --color-border: #30363d;
+  --color-border-strong: #6e7681;
+  --color-text: #e6edf3;
+  --color-muted: #8b949e;
+  --color-accent: #3fb950;
+  --color-accent-hover: #56d364;
+  --color-warning: #d29922;
+  --color-danger: #f85149;
+
+  --font-display: 'Space Grotesk Variable', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --text-display: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+  --text-display--line-height: 1.05;
+  --text-h1: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-h1--line-height: 1.15;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.25;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.35;
+  --text-prose: 1.0625rem;
+  --text-prose--line-height: 1.75;
+
+  --radius-control: 4px;
+  --radius-card: 8px;
+
+  --container-content: 1120px;
+  --container-article: 720px;
+}

@@ -1,0 +1,29 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+
+interface Props {
+  title: string;
+  href: string;
+  summary: string;
+  status: string;
+  stack: string[];
+}
+
+const { title, href, summary, status, stack } = Astro.props;
+---
+
+<article class="bg-surface border-border rounded-card hover:border-border-strong relative flex flex-col border p-6 transition-colors duration-150">
+  <h3 class="text-h3">
+    <a
+      href={href}
+      class="hover:text-accent after:rounded-card transition-colors duration-150 after:absolute after:inset-0"
+    >
+      {title}
+    </a>
+  </h3>
+  <p class="text-muted mt-2 flex-1">{summary}</p>
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+    <p class="text-muted font-mono text-sm">{stack.join(', ')}</p>
+    <Badge tone="accent">{status}</Badge>
+  </div>
+</article>

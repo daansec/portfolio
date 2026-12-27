@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from '@/components/content/ProjectCard.astro';
+import { entryUrl } from '@/lib/entries';
+import { statusLabels } from '@/lib/labels';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div class="grid gap-5 sm:grid-cols-2">
+  {projects.map((project) => (
+    <ProjectCard
+      title={project.data.title}
+      href={entryUrl(project)}
+      summary={project.data.summary}
+      status={statusLabels[project.data.status]}
+      stack={project.data.stack}
+    />
+  ))}
+</div>

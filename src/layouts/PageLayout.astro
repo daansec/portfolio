@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  intro: string;
+}
+
+const { title, intro } = Astro.props;
+---
+
+<BaseLayout title={title} description={intro}>
+  <div class="max-w-content mx-auto px-5 py-14 sm:px-8 sm:py-20">
+    <h1 class="text-h1">{title}</h1>
+    <p class="text-muted text-prose mt-4 max-w-[60ch]">{intro}</p>
+    <div class="mt-12">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

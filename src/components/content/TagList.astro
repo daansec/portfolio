@@ -1,0 +1,25 @@
+---
+import { tagUrl } from '@/lib/entries';
+
+interface Props {
+  groups: [string, unknown[]][];
+}
+
+const { groups } = Astro.props;
+---
+
+<ul class="border-border border-t">
+  {groups.map(([tag, entries]) => (
+    <li class="border-border group relative flex items-center justify-between gap-6 border-b py-4 font-mono">
+      <a
+        href={tagUrl(tag)}
+        class="text-accent group-hover:text-accent-hover underline-offset-4 group-hover:underline after:absolute after:inset-0"
+      >
+        #{tag}
+      </a>
+      <span class="text-muted text-sm">
+        {entries.length} {entries.length === 1 ? 'item' : 'itens'}
+      </span>
+    </li>
+  ))}
+</ul>

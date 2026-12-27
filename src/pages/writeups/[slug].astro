@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { getEntries } from '@/lib/content';
+import { readingMinutes } from '@/lib/entries';
+import { difficultyLabels, disclosureLabels } from '@/lib/labels';
+
+export async function getStaticPaths() {
+  const entries = await getEntries('writeups');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+const facts = [
+  { label: 'plataforma', value: data.platform },
+  { label: 'categoria', value: data.category },
+  { label: 'dificuldade', value: difficultyLabels[data.difficulty] },
+  ...(data.tools.length > 0
+    ? [{ label: 'ferramentas', value: data.tools.join(', ') }]
+    : []),
+  { label: 'publicação', value: disclosureLabels[data.disclosure] },
+];
+---
+
+<ArticleLayout
+  title={data.title}
+  summary={data.summary}
+  date={data.publishedAt}
+  updatedAt={data.updatedAt}
+  section="writeups"
+  minutes={readingMinutes(entry.body)}
+  headings={headings}
+  tags={data.tags}
+  facts={facts}
+>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,22 @@
+---
+import EntryRow from '@/components/content/EntryRow.astro';
+import { entryUrl, type EntryLike } from '@/lib/entries';
+
+interface Props {
+  entries: (EntryLike & { data: { summary: string } })[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="border-border border-t">
+  {entries.map((entry) => (
+    <EntryRow
+      title={entry.data.title}
+      href={entryUrl(entry)}
+      summary={entry.data.summary}
+      date={entry.data.publishedAt}
+      tags={entry.data.tags}
+    />
+  ))}
+</ul>

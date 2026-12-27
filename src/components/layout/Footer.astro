@@ -1,0 +1,35 @@
+---
+import { profiles, site } from '@/config/site';
+import { getAllEntries } from '@/lib/content';
+
+const hasContent = (await getAllEntries()).length > 0;
+---
+
+<footer class="border-border border-t">
+  <div class="max-w-content text-muted mx-auto flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm sm:px-8">
+    <p>{site.name}</p>
+    <ul class="flex gap-6">
+      {profiles.map((profile) => (
+        <li>
+          <a
+            href={profile.href}
+            rel="me noopener"
+            class="hover:text-accent inline-flex min-h-11 items-center underline underline-offset-4 transition-colors duration-150"
+          >
+            {profile.name}
+          </a>
+        </li>
+      ))}
+      {hasContent && (
+        <li>
+          <a
+            href="/rss.xml"
+            class="hover:text-accent inline-flex min-h-11 items-center underline underline-offset-4 transition-colors duration-150"
+          >
+            RSS
+          </a>
+        </li>
+      )}
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,40 @@
+---
+export interface Fact {
+  label: string;
+  value: string | string[];
+  href?: string | undefined;
+}
+
+interface Props {
+  facts: Fact[];
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="mt-8 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-[8rem_1fr]">
+  {facts.map(({ label, value, href }) => (
+    <>
+      <dt class="text-muted font-mono">{label}</dt>
+      <dd class="-mt-2 min-w-0 sm:mt-0">
+        {href ? (
+          <a
+            href={href}
+            rel="noopener"
+            class="text-accent hover:text-accent-hover break-words underline underline-offset-4"
+          >
+            {value}
+          </a>
+        ) : Array.isArray(value) ? (
+          <ul>
+            {value.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        ) : (
+          value
+        )}
+      </dd>
+    </>
+  ))}
+</dl>

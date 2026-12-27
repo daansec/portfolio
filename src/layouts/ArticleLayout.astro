@@ -1,0 +1,97 @@
+---
+import type { MarkdownHeading } from 'astro';
+import FactList, { type Fact } from '@/components/content/FactList.astro';
+import TableOfContents from '@/components/content/TableOfContents.astro';
+import Tag from '@/components/ui/Tag.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { toIsoDate } from '@/lib/dates';
+import { tagUrl } from '@/lib/entries';
+
+interface Props {
+  title: string;
+  summary: string;
+  date: Date;
+  updatedAt?: Date | undefined;
+  section: string;
+  minutes?: number;
+  headings: MarkdownHeading[];
+  tags?: string[];
+  facts?: Fact[];
+}
+
+const {
+  title,
+  summary,
+  date,
+  updatedAt,
+  section,
+  minutes,
+  headings,
+  tags = [],
+  facts = [],
+} = Astro.props;
+
+const iso = toIsoDate(date);
+const updatedIso = updatedAt && toIsoDate(updatedAt);
+const hasToc = headings.some(({ depth }) => depth === 2);
+const status = [section, iso];
+if (minutes) status.push(`${minutes} min de leitura`);
+---
+
+<BaseLayout title={title} description={summary} status={status}>
+  <div class="max-w-content mx-auto px-5 py-14 sm:px-8 sm:py-20 lg:grid lg:grid-cols-[minmax(0,var(--container-article))_15rem] lg:justify-between">
+    <article class="min-w-0">
+      <header class="border-border border-b pb-8">
+        <p class="text-muted flex flex-wrap gap-x-6 font-mono text-sm">
+          <time datetime={iso}>{iso}</time>
+          {updatedIso && (
+            <span>
+              atualizado em <time datetime={updatedIso}>{updatedIso}</time>
+            </span>
+          )}
+        </p>
+        <h1 class="text-h1 mt-3">{title}</h1>
+        <p class="text-muted text-prose mt-4">{summary}</p>
+        {tags.length > 0 && (
+          <ul class="mt-5 flex flex-wrap gap-x-4" aria-label="Tags">
+            {tags.map((tag) => (
+              <li>
+                <Tag label={tag} href={tagUrl(tag)} />
+              </li>
+            ))}
+          </ul>
+        )}
+        {facts.length > 0 && <FactList facts={facts} />}
+      </header>
+      {hasToc && (
+        <details class="group border-border border-b py-2 lg:hidden">
+          <summary class="flex min-h-11 cursor-pointer items-center font-mono text-sm">
+            Neste artigo
+            <span aria-hidden="true" class="text-accent ml-auto group-open:hidden">
+              +
+            </span>
+            <span aria-hidden="true" class="text-accent ml-auto hidden group-open:inline">
+              -
+            </span>
+          </summary>
+          <nav aria-label="Neste artigo" class="pb-4">
+            <TableOfContents headings={headings} />
+          </nav>
+        </details>
+      )}
+      <div class="prose mt-10">
+        <slot />
+      </div>
+    </article>
+    {hasToc && (
+      <aside class="hidden lg:block">
+        <nav aria-label="Neste artigo" class="sticky top-10">
+          <p class="mb-3 font-mono text-sm">Neste artigo</p>
+          <TableOfContents headings={headings} />
+        </nav>
+      </aside>
+    )}
+  </div>
+</BaseLayout>
+<script src="../scripts/copy-code.ts"></script>
+<script src="../scripts/toc-highlight.ts"></script>

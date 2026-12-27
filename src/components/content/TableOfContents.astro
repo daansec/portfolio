@@ -1,0 +1,25 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const items = Astro.props.headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+
+<ol data-toc class="text-sm">
+  {items.map((item) => (
+    <li>
+      <a
+        href={`#${item.slug}`}
+        class:list={[
+          'toc-link border-border text-muted hover:text-text block border-l-2 py-1.5 transition-colors duration-150',
+          item.depth === 3 ? 'pl-8' : 'pl-4',
+        ]}
+      >
+        {item.text}
+      </a>
+    </li>
+  ))}
+</ol>

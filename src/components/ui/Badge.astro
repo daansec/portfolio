@@ -1,0 +1,23 @@
+---
+interface Props {
+  tone?: 'neutral' | 'accent' | 'warning' | 'danger';
+}
+
+const { tone = 'neutral' } = Astro.props;
+
+const tones = {
+  neutral: 'text-muted',
+  accent: 'text-accent',
+  warning: 'text-warning',
+  danger: 'text-danger',
+};
+---
+
+<span
+  class:list={[
+    'rounded-control border-border inline-flex border px-2 py-0.5 font-mono text-sm',
+    tones[tone],
+  ]}
+>
+  <slot />
+</span>

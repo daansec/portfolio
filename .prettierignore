@@ -1,0 +1,7 @@
+dist/
+dist-test/
+.astro/
+pnpm-lock.yaml
+PLAN.md
+test-results/
+playwright-report/

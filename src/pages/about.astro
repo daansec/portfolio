@@ -1,0 +1,26 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About">
+  <div class="max-w-content mx-auto px-5 py-14 sm:px-8 sm:py-20">
+    <h1 class="text-h1">About</h1>
+    <div class="prose mt-6 max-w-[60ch]">
+      <p>
+        Sou {site.name}, entusiasta de cibersegurança e IA, com foco em segurança web.
+      </p>
+      <p>
+        Estudo como os sistemas funcionam, como falham e como{' '}
+        <span class="whitespace-nowrap">protegê-los</span>.
+      </p>
+      <p>Este site é onde documento projetos, laboratórios e análises conforme avanço.</p>
+    </div>
+    <div class="mt-10">
+      <Button href="/contact/" variant="secondary">
+        Entrar em contato
+      </Button>
+    </div>
+  </div>
+</BaseLayout>
