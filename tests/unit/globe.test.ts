@@ -11,6 +11,7 @@ import {
   toVector,
 } from '@/scripts/globe/geo';
 import { brazilMask, landMask, landStep } from '@/scripts/globe/land';
+import { palette } from '@/scripts/globe/palette';
 
 describe('projeção', () => {
   it('coloca no centro o ponto para onde a câmera olha', () => {
@@ -78,4 +79,19 @@ describe('cabos', () => {
 
 it('a imagem estática continua leve', () => {
   expect(gzipSync(readFileSync('public/globo.svg')).length).toBeLessThan(15_000);
+});
+
+it('as cores do globo são as do site', () => {
+  const tokens = readFileSync('src/styles/tokens.css', 'utf8');
+  const names = {
+    surface: 'surface',
+    border: 'border',
+    line: 'border-strong',
+    accent: 'accent',
+    bright: 'accent-hover',
+    text: 'text',
+  } as const;
+  for (const [key, token] of Object.entries(names)) {
+    expect(tokens).toContain(`--color-${token}: ${palette[key as keyof typeof names]};`);
+  }
 });

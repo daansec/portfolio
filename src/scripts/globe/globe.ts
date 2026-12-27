@@ -1,5 +1,6 @@
 import { cables, stations } from './cables';
 import { gridCenters, lookAt, project, readMask, smoothPath, toVector } from './geo';
+import { palette } from './palette';
 import { brazilMask, landMask, landStep } from './land';
 
 /** Segundos da abertura: partículas, continentes, cabos. Depois, só os pulsos. */
@@ -62,17 +63,6 @@ function buildGrid(): Float32Array[] {
 
 /** Desenha o globo no canvas. O quadro depende só do relógio e do olhar. */
 function createRenderer(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D) {
-  const style = getComputedStyle(canvas);
-  const color = (name: string) => style.getPropertyValue(`--color-${name}`).trim();
-  const palette = {
-    surface: color('surface'),
-    border: color('border'),
-    line: color('border-strong'),
-    accent: color('accent'),
-    bright: color('accent-hover'),
-    text: color('text'),
-  };
-
   const dots = buildDots();
   const count = dots.delay.length;
   const posed = new Float32Array(count * 3);
