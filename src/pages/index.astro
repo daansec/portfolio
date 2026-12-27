@@ -1,6 +1,7 @@
 ---
 import EntryList from '@/components/content/EntryList.astro';
 import ProjectGrid from '@/components/content/ProjectGrid.astro';
+import Globe from '@/components/home/Globe.astro';
 import Button from '@/components/ui/Button.astro';
 import { site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -18,20 +19,23 @@ const primary =
 
 <BaseLayout>
   <div class="max-w-content mx-auto px-5 sm:px-8">
-    <section class="py-20 sm:py-28">
-      <h1 class="text-display">{site.name}</h1>
-      <p class="text-h3 mt-5 font-medium">{site.role}</p>
-      <p class="text-muted text-prose mt-3 max-w-[52ch]">
-        Estudo como os sistemas funcionam, como falham e como{' '}
-        <span class="whitespace-nowrap">protegê-los</span>. Aqui eu documento o que
-        aprendo na prática.
-      </p>
-      <div class="mt-9 flex flex-wrap gap-3">
-        <Button href={primary.href}>{primary.label}</Button>
-        <Button href="/contact/" variant="secondary">
-          Entrar em contato
-        </Button>
+    <section class="grid items-center gap-x-12 pt-4 pb-14 md:grid-cols-[1fr_minmax(0,21rem)] md:py-14 lg:grid-cols-[1fr_minmax(0,32rem)] lg:py-16">
+      <div>
+        <h1 class="text-display">{site.name}</h1>
+        <p class="text-h3 mt-5 font-medium">{site.role}</p>
+        <p class="text-muted text-prose mt-3 max-w-[52ch]">
+          Estudo como os sistemas funcionam, como falham e como{' '}
+          <span class="whitespace-nowrap">protegê-los</span>. Aqui eu documento o que
+          aprendo na prática.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <Button href={primary.href}>{primary.label}</Button>
+          <Button href="/contact/" variant="secondary">
+            Entrar em contato
+          </Button>
+        </div>
       </div>
+      <Globe class="order-first w-[min(78vw,36svh,calc(100svh-26rem))] min-w-40 md:order-none md:w-full" />
     </section>
     {featured.length > 0 && (
       <section aria-labelledby="destaques" class="pb-20">
