@@ -44,4 +44,6 @@ Os cabeçalhos ficam em `public/_headers`. A CSP não permite código inline, e 
 
 ## Publicação
 
-O site publicado é a pasta `dist/`, servida pela Cloudflare no projeto `danielcastrosec`. Para atualizar pelo painel: `pnpm verify`, depois **Nova implantação** com o conteúdo de `dist/`. O `wrangler.jsonc` traz a mesma configuração para publicar pela linha de comando. Seções sem conteúdo publicado não geram página nem aparecem no menu.
+Cada commit na `main` publica o site sozinho: a Cloudflare baixa o código, gera a pasta `dist/`, roda `pnpm check:dist` e só então atualiza <https://danielcastrosec.com.br>. Se a checagem falhar, a versão anterior continua no ar.
+
+Seções sem conteúdo publicado não geram página nem aparecem no menu.
