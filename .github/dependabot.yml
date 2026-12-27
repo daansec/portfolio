@@ -11,6 +11,9 @@ updates:
       # @astrojs/check e typescript-eslint ainda não aceitam o TypeScript 7.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # Os tipos seguem a versão do Node em .nvmrc e sobem junto com ela.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
