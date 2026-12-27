@@ -3,7 +3,7 @@ title: Este site
 summary: Um portfólio estático, com o mínimo de JavaScript e regras de segurança conferidas a cada mudança.
 publishedAt: 2026-12-27
 tags: [web, seguranca, ia]
-draft: false
+draft: true
 status: active
 role: Concepção e direção
 stack: [Astro, TypeScript, Tailwind CSS, GitHub Actions, Cloudflare]
@@ -26,7 +26,7 @@ Quando uma mudança entra no GitHub, duas coisas acontecem ao mesmo tempo:
 
 ## Decisões
 
-- **O mínimo de JavaScript.** O menu, os links e o conteúdo funcionam só com HTML e CSS. Só os artigos têm dois scripts pequenos: um copia o código, o outro marca no índice a seção que está na tela.
+- **O mínimo de JavaScript.** O menu, os links e o conteúdo funcionam só com HTML e CSS. A Home tem um script de 5 KB, que desenha o globo. Os artigos têm outros dois, menores: um copia o código, o outro marca no índice a seção que está na tela.
 - **Política de conteúdo restrita.** O navegador bloqueia tudo o que não foi liberado. Uma checagem recusa a publicação se aparecer código embutido na página.
 - **Fontes no próprio domínio.** Nenhum pedido sai para servidores de terceiros.
 - **Rascunho por padrão.** Um texto só vai ao ar quando alguém escreve isso no arquivo.
