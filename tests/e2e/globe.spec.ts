@@ -19,6 +19,25 @@ test('globo: anima, pausa e retoma pelo teclado', async ({ page }) => {
   await expect.poll(() => pixels(page)).not.toBe(paused);
 });
 
+// No iPhone o globo já saiu todo preto: o script rodou sem as cores do CSS.
+test('globo: sai colorido mesmo sem as cores do CSS', async ({ page }) => {
+  await page.addInitScript(() => {
+    CSSStyleDeclaration.prototype.getPropertyValue = () => '';
+  });
+  await page.goto('/');
+  const brightestGreen = () =>
+    page.locator('[data-globe] canvas').evaluate((el) => {
+      const canvas = el as HTMLCanvasElement;
+      const data = canvas
+        .getContext('2d')
+        ?.getImageData(0, 0, canvas.width, canvas.height).data;
+      let top = 0;
+      for (let i = 1; data && i < data.length; i += 4) top = Math.max(top, data[i] ?? 0);
+      return top;
+    });
+  await expect.poll(brightestGreen).toBeGreaterThan(150);
+});
+
 test('globo: fica parado para quem pede menos movimento', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
